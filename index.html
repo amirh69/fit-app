@@ -22,9 +22,9 @@ a{color:inherit}
 .fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}#me{margin-top:1rem}#me input,#me select,#me button{font:inherit}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
-<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۱</small></p><details id="me"><summary>مشخصات من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
-<p><label>روز در هفته <select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></p>
-<p><label>سابقه <select id="level"><option value="new">تازه‌کار (کمتر از ۶ ماه)</option><option value="mid">بیشتر از ۶ ماه</option></select></label></p>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۳</small></p><details id="me"><summary>مشخصات من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
+<p><label>روز در هفته <select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option value="r">متناوب (۶ برنامه چرخشی)</option></select></label></p>
+<p><label>سابقه <select id="level"><option value="new">تازه‌کار (کمتر از ۶ ماه)</option><option value="med">میانی (برگشت به تمرین): ۹ حرکت</option><option value="mid">بیشتر از ۶ ماه</option></select></label></p>
 <p><label>هدف <select id="goal"><option value="gain">عضله‌سازی</option><option value="fat">کم کردن چربی و ساختن عضله</option></select></label></p>
 <button id="go" type="button">ساخت برنامه</button></details><div id="adv" class="wu"></div><nav></nav><div id="out"></div>
 </main>
@@ -117,8 +117,9 @@ const PL={2:[T("تمام بدن الف",full[0],0),T("تمام بدن ب",full[1
 5:[T("بالاتنه",upA,1),T("پایین‌تنه",loA,0),T("سینه و سرشانه",chB,1),T("پا و پشت",lbB,0),T("دست",arA,2)],
 6:[T("پا و پشت الف",lbA,0),T("سینه و سرشانه الف",chA,1),T("دست الف",arA,2),T("پا و پشت ب",lbB,0),T("سینه و سرشانه ب",chB,1),T("دست ب",arB,2)]};
 function trim(g,n){const core=g[g.length-1],main=g.slice(0,-1),per=Math.ceil(n/main.length);return [...main.map(([a,l])=>[a,l.split(" ").slice(0,per).join(" ")]),core]}
+PL.r=PL[6];
 const colors=["#c0392b","#2471a3","#b7860b","#1e8449","#7d3c98","#a04000"],num=["۱","۲","۳","۴","۵","۶"];
-const D=PL[P?P.days:3].map(([t,g,w],i)=>["روز "+num[i],colors[i],t,trim(g,!P||P.level=="new"?6:10),w]);
+const D=PL[P?P.days:3].map(([t,g,w],i)=>["روز "+num[i],colors[i],t,trim(g,!P||P.level=="new"?6:P.level=="med"?8:10),w]);
 const R={pb:"۸ تا ۱۲",cb:"۸ تا ۱۲",cp:"نزدیک حد توان",sk:"۸ تا ۱۲",cc:"۱۰ تا ۱۵",hl:"۸ تا ۱۵",dg:"۸ تا ۱۰ هر طرف",rt:"۱۵ تا ۲۰",sp:"۲۰ تا ۴۰ ثانیه",ir:"۸ تا ۱۲",ss:"۸ تا ۱۲",dl:"۵ تا ۸",gm:"۸ تا ۱۲",bd:"۸ تا ۱۵",sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
 const nav=document.querySelector("nav"),out=document.getElementById("out");
 function show(i){const [,c,t,g]=D[i];document.documentElement.style.setProperty("--c",c);
