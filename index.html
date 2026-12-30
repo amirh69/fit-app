@@ -22,7 +22,7 @@ a{color:inherit}
 .fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}#me{margin-top:1rem}#me input,#me select,#me button{font:inherit}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
-<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۳</small></p><details id="me"><summary>مشخصات من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۴</small></p><details id="me"><summary>مشخصات من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
 <p><label>روز در هفته <select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option value="r">متناوب (۶ برنامه چرخشی)</option></select></label></p>
 <p><label>سابقه <select id="level"><option value="new">تازه‌کار (کمتر از ۶ ماه)</option><option value="med">میانی (برگشت به تمرین): ۹ حرکت</option><option value="mid">بیشتر از ۶ ماه</option></select></label></p>
 <p><label>هدف <select id="goal"><option value="gain">عضله‌سازی</option><option value="fat">کم کردن چربی و ساختن عضله</option></select></label></p>
@@ -50,7 +50,7 @@ dg:["ددباگ","dead bug","به پشت، دست‌ها و زانوها بال�
 rt:["چرخش روسی","russian twist","نشسته با تنه کمی عقب، از تنه به چپ و راست بچرخ.","کمر صاف؛ سریع نزن."],
 sp:["پلانک پهلو","side plank","روی ساعد به پهلو، بدن در یک خط. هر دو طرف را انجام بده.","لگن نیفتد."],
 ir:["زیربغل دمبل روی میز شیب‌دار","incline dumbbell row","سینه روی میز شیب‌دار، دمبل‌ها آویزان. آرنج‌ها را به عقب بکش و آرام برگرد.","سینه از میز جدا نشود."],
-ss:["پرس سرشانه اسمیت","smith machine shoulder press","روی نیمکت تکیه‌دار زیر میله بنشین، میله را تا حدود چانه پایین بیاور و بالا ببر.","ضامن ایمنی را تنظیم کن."],
+ss:["پرس سرشانه اسمیت","smith machine shoulder press","روی نیمکت تکیه‌دار زیر میله بنشین، میله را تا حدود چانه پایین بیاور و بالا ببر. جایگزین: دستگاه Shoulder Press؛ دسته‌ها را کنترل‌شده بالای سر ببر، آرنج را قفل نکن و آرام برگرد.","ضامن ایمنی را تنظیم کن."],
 dl:["ددلیفت","barbell deadlift","پا به عرض لگن، هالتر روی وسط پا. کمر صاف و سینه بالا، زمین را با پا فشار بده و هالتر را چسبیده به پا بالا بیاور.","کمر گرد نشود؛ سبک شروع کن."],
 gm:["گود مورنینگ","barbell good morning","هالتر سبک روی بالای پشت، زانو کمی خم. باسن را عقب ببر تا جایی که کمر صاف می‌ماند و برگرد.","اول با میله خالی؛ کمر گرد نشود."],
 bd:["بنچ دیپ","bench dip","دست‌ها لبه نیمکت پشت بدن، باسن نزدیک نیمکت. آرنج را تا حدود ۹۰ درجه خم کن و بالا بیا.","پایین‌تر نرو؛ اگر جلوی شانه درد گرفت قطع کن."],
@@ -75,16 +75,16 @@ mr:["قایقی دستگاه","machine row","سینه به بالشتک، آرن
 cg:["زیربغل دست‌جمع","close grip lat pulldown","دسته نزدیک را تا بالای سینه بکش، آرنج کنار بدن.","با کمر نکش."],
 sh:["شراگ دمبل","dumbbell shrug","شانه‌ها را مستقیم بالا ببر، مکث کن و پایین بیاور.","شانه را نچرخان."],
 bp:["پرس سینه هالتر","barbell bench press","کتف جمع و پا روی زمین. هالتر را تا وسط سینه پایین بیاور و بالا ببر.","با کمک‌کننده یا میله ایمنی بزن."],
-idb:["پرس بالاسینه دمبل","incline dumbbell press","میز ۳۰ درجه، دمبل‌ها را تا کنار سینه پایین بیاور و بالا ببر.","آرنج حدود ۴۵ درجه از تنه."],
-mp:["پرس سینه دستگاه","machine chest press","دسته هم‌سطح وسط سینه، به جلو فشار بده و آرام برگرد.","کتف به تکیه‌گاه بماند."],
+idb:["پرس بالاسینه دمبل","incline dumbbell press","میز ۳۰ درجه، دمبل‌ها را تا کنار سینه پایین بیاور و بالا ببر. جایگزین: دستگاه Incline Bench Press؛ ارتفاع صندلی را با پین تنظیم کن، شانه به تکیه‌گاه بماند و دست نزدیک به صاف شود.","آرنج حدود ۴۵ درجه از تنه."],
+mp:["پرس سینه خوابیده دستگاه","plate loaded supine chest press","وزنه متوسط و مساوی بگذار. به پشت دراز بکش و جای دست‌ها را با دسته‌ها تنظیم کن. دسته‌ها را بالا فشار بده تا دست نزدیک به صاف شود و آرام برگرد. برای شروع می‌توانی از اهرم کمکی استفاده کنی.","آرنج را قفل نکن؛ اگر درد داشتی قطع کن."],
 pd:["قفسه سینه دستگاه","pec deck fly","با آرنج کمی خم، دسته‌ها را جلوی سینه به هم برسان.","بیش از حد عقب نرو."],
 cr:["کراس‌اور","cable crossover","از قرقره بالا، دست‌ها را رو به پایین و جلو به هم برسان.","آرنج ثابت."],
-ib:["پرس بالاسینه هالتر","incline barbell press","میز ۳۰ درجه، هالتر تا بالای سینه و دوباره بالا.","کمک‌کننده داشته باش."],
+ib:["پرس بالاسینه هالتر","incline barbell press","میز ۳۰ درجه، هالتر تا بالای سینه و دوباره بالا. جایگزین: دستگاه Incline Bench Press؛ ارتفاع صندلی را با پین تنظیم کن، شانه به تکیه‌گاه بماند و دست نزدیک به صاف شود.","کمک‌کننده داشته باش."],
 fp:["پرس سینه دمبل","dumbbell bench press","روی میز صاف، دمبل‌ها را کنار سینه پایین ببر و بالا فشار بده.","مچ صاف."],
 fl:["قفسه بالاسینه دمبل","incline dumbbell fly","با آرنج کمی خم، دست‌ها را باز کن تا کشش ملایم و دوباره جمع کن.","وزنه سبک."],
 cl:["کراس‌اور از پایین","low to high cable fly","از قرقره پایین، دست‌ها را رو به بالا تا جلوی سینه بیاور.","شانه بالا نیاید."],
 ps:["شنا","push up","دست کمی عریض‌تر از شانه، بدن یک خط، سینه نزدیک زمین و بالا.","لگن نیفتد."],
-ohp:["پرس سرشانه دمبل","seated dumbbell shoulder press","از کنار گوش دمبل‌ها را بالای سر ببر.","کمر قوس نگیرد."],
+ohp:["پرس سرشانه دمبل","seated dumbbell shoulder press","از کنار گوش دمبل‌ها را بالای سر ببر. جایگزین: دستگاه Shoulder Press؛ دسته‌ها را کنترل‌شده بالای سر ببر، آرنج را قفل نکن و آرام برگرد.","کمر قوس نگیرد."],
 sm:["پرس سرشانه دستگاه","machine shoulder press","دسته هم‌سطح شانه، بالا فشار بده و آرام برگرد.","پشت چسبیده."],
 ar:["پرس آرنولدی","arnold press","کف دست رو به خودت شروع کن و حین پرس رو به جلو بچرخان.","وزنه سبک و کنترل‌شده."],
 lr:["نشر از جانب","dumbbell lateral raise","آرنج کمی خم، دست‌ها را تا سطح شانه بالا ببر.","تاب نده."],
@@ -132,10 +132,11 @@ nav.addEventListener("click",e=>{try{localStorage.setItem("g_day",[...nav.childr
 show(D[last]?last:0);
 
 const RAW="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/";
-const NAMES=Object.fromEntries("sq=Smith Machine Squat|le=Leg Extensions|lcl=Lying Leg Curls|lcs=Seated Leg Curl|cs=Standing Calf Raises|cse=Seated Calf Raise|hk=Hack Squat|rdl=Romanian Deadlift|lg=Dumbbell Lunges|lat=Wide-Grip Lat Pulldown|row=Seated Cable Rows|db=One-Arm Dumbbell Row|po=Straight-Arm Pulldown|be=Hyperextensions (Back Extensions)|mr=Leverage Iso Row|cg=Close-Grip Front Lat Pulldown|sh=Dumbbell Shrug|bp=Barbell Bench Press - Medium Grip|idb=Incline Dumbbell Press|mp=Machine Bench Press|pd=Butterfly|cr=Cable Crossover|ib=Barbell Incline Bench Press - Medium Grip|fp=Dumbbell Bench Press|fl=Incline Dumbbell Flyes|cl=Low Cable Crossover|ps=Pushups|ohp=Dumbbell Shoulder Press|sm=Machine Shoulder (Military) Press|ar=Arnold Dumbbell Press|lr=Side Lateral Raise|clr=Standing Low-Pulley Deltoid Raise|fr=Front Dumbbell Raise|rr=Seated Bent-Over Rear Delt Raise|rm=Reverse Machine Flyes|face=Face Pull|cgb=Close-Grip Barbell Bench Press|tr=Triceps Pushdown - Rope Attachment|oh=Standing Dumbbell Triceps Extension|bc=Barbell Curl|ic=Incline Dumbbell Curl|pr=Preacher Curl|hm=Hammer Curls|wc=Palms-Up Barbell Wrist Curl Over A Bench|cn=Crunches|pl=Plank|lp=Leg Press|ad=Thigh Adductor|ab=Thigh Abductor|pb=Triceps Pushdown|oc=Cable Rope Overhead Triceps Extension|kb=Tricep Dumbbell Kickback|cp=Push-Ups - Close Triceps Position|rv=Reverse Grip Triceps Pushdown|cb=Standing Biceps Cable Curl|al=Dumbbell Alternate Bicep Curl|rc=Reverse Barbell Curl|ch=Cable Hammer Curls - Rope Attachment|sc=Spider Curl|sk=Lying Triceps Press|cc=Concentration Curls|hl=Hanging Leg Raise|dg=Dead Bug|rt=Russian Twist|sp=Side Bridge|ir=Dumbbell Incline Row|ss=Smith Machine Overhead Shoulder Press|dl=Barbell Deadlift|gm=Good Morning|bd=Bench Dips".split("|").map(x=>x.split("=")));
+const NAMES=Object.fromEntries("sq=Smith Machine Squat|le=Leg Extensions|lcl=Lying Leg Curls|lcs=Seated Leg Curl|cs=Standing Calf Raises|cse=Seated Calf Raise|hk=Hack Squat|rdl=Romanian Deadlift|lg=Dumbbell Lunges|lat=Wide-Grip Lat Pulldown|row=Seated Cable Rows|db=One-Arm Dumbbell Row|po=Straight-Arm Pulldown|be=Hyperextensions (Back Extensions)|mr=Leverage Iso Row|cg=Close-Grip Front Lat Pulldown|sh=Dumbbell Shrug|bp=Barbell Bench Press - Medium Grip|idb=Incline Dumbbell Press|pd=Butterfly|cr=Cable Crossover|ib=Barbell Incline Bench Press - Medium Grip|fp=Dumbbell Bench Press|fl=Incline Dumbbell Flyes|cl=Low Cable Crossover|ps=Pushups|ohp=Dumbbell Shoulder Press|sm=Machine Shoulder (Military) Press|ar=Arnold Dumbbell Press|lr=Side Lateral Raise|clr=Standing Low-Pulley Deltoid Raise|fr=Front Dumbbell Raise|rr=Seated Bent-Over Rear Delt Raise|rm=Reverse Machine Flyes|face=Face Pull|cgb=Close-Grip Barbell Bench Press|tr=Triceps Pushdown - Rope Attachment|oh=Standing Dumbbell Triceps Extension|bc=Barbell Curl|ic=Incline Dumbbell Curl|pr=Preacher Curl|hm=Hammer Curls|wc=Palms-Up Barbell Wrist Curl Over A Bench|cn=Crunches|pl=Plank|lp=Leg Press|ad=Thigh Adductor|ab=Thigh Abductor|pb=Triceps Pushdown|oc=Cable Rope Overhead Triceps Extension|kb=Tricep Dumbbell Kickback|cp=Push-Ups - Close Triceps Position|rv=Reverse Grip Triceps Pushdown|cb=Standing Biceps Cable Curl|al=Dumbbell Alternate Bicep Curl|rc=Reverse Barbell Curl|ch=Cable Hammer Curls - Rope Attachment|sc=Spider Curl|sk=Lying Triceps Press|cc=Concentration Curls|hl=Hanging Leg Raise|dg=Dead Bug|rt=Russian Twist|sp=Side Bridge|ir=Dumbbell Incline Row|ss=Smith Machine Overhead Shoulder Press|dl=Barbell Deadlift|gm=Good Morning|bd=Bench Dips".split("|").map(x=>x.split("=")));
 const st=document.getElementById("st"),save=document.getElementById("save");
 let IMG={};try{IMG=JSON.parse(localStorage.getItem("g_img"))||{}}catch(_){}
 
+delete IMG.mp;
 function pics(){out.querySelectorAll("details").forEach(d=>{const u=IMG[d.dataset.k];if(!u||d.querySelector(".fr"))return;
 d.querySelector("summary").insertAdjacentHTML("afterend",'<div class="fr">'+u.slice(0,2).map((s,i)=>`<figure><img src="${s}" crossorigin loading="lazy" alt=""><figcaption>مرحله ${i+1}</figcaption></figure>`).join("")+"</div>")})}
 new MutationObserver(pics).observe(out,{childList:true});pics();
@@ -189,7 +190,6 @@ const W={
 bike:["دوچرخه ثابت","easy bike warm up","۵ دقیقه آرام، طوری که بتوانی حرف بزنی. تردمیل هم خوب است.","Bicycling, Stationary"],
 walk:["راه رفتن آرام","treadmill walk","روی تردمیل آرام راه برو تا نفس عادی شود.","Walking, Treadmill"],
 ell:["الپتیکال","elliptical warm up","۵ دقیقه آرام با دست و پا.","Elliptical Trainer"],
-rowm:["دستگاه روئینگ","rowing machine technique","۵ دقیقه آرام؛ اول پا، بعد تنه، بعد دست.","Rowing, Stationary"],
 hip:["چرخش لگن","standing hip circles","دست به کمر، لگن را دایره‌وار بچرخان؛ هر جهت ۱۰ بار.","Standing Hip Circles"],
 swing:["تاب دادن پا","leg swings","به دیوار تکیه کن و پا را آرام جلو و عقب تاب بده؛ هر پا ۱۰ بار.","Front Leg Raises"],
 bsq:["اسکوات بدون وزنه","bodyweight squat","۱۵ بار آرام بنشین و بلند شو.","Bodyweight Squat"],
@@ -208,7 +208,7 @@ shld:["کشش سرشانه","cross body shoulder stretch","دست صاف را ب
 tri:["کشش پشت بازو","overhead triceps stretch","آرنج بالای سر، آرام با دست دیگر به عقب ببر؛ هر طرف ۳۰ ثانیه.","Triceps Stretch"],
 bis:["کشش جلو بازو","standing biceps stretch","دست‌ها پشت کمر قلاب و صاف، آرام بالا ببر؛ ۳۰ ثانیه.","Standing Biceps Stretch"],
 fore:["کشش ساعد","forearm wrist stretch","دست صاف جلو، انگشت‌ها را آرام به عقب و پایین بکش؛ ۳۰ ثانیه.","Kneeling Forearm Stretch"]};
-const WU=["bike hip swing bsq brg cat light","ell arm wpu er light","rowm arm wpu light"],CD=["walk quad ham calf lats","walk chest shld tri","walk bis tri fore"];
+const WU=["bike hip swing bsq brg cat light","ell arm wpu er light","bike arm wpu light"],CD=["walk quad ham calf lats","walk chest shld tri","walk bis tri fore"];
 if(typeof NAMES!="undefined")for(const k in W){E["w_"+k]=[W[k][0]];if(W[k][3])NAMES["w_"+k]=W[k][3]}
 function warm(){if(out.querySelector(".wu"))return;const t=D[day()][4];
 const item=k=>{const w=W[k],u=typeof IMG!="undefined"&&IMG["w_"+k];return `<div class="wi"><b>${w[0]}</b><p>${w[2]}</p>`+(u?'<div class="fr">'+u.slice(0,2).map(s=>`<figure><img src="${s}" crossorigin loading="lazy" alt="${w[0]}"></figure>`).join("")+"</div>":"")+`<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(w[1])}">دیدن ویدیو</a></div>`};
