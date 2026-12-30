@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>برنامه باشگاه من</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#17232d">
+<meta name="claude:search" content="راهنمای فارسی برنامه بدنسازی شش‌روزه چرخشی. روز را انتخاب می‌کنی، هر حرکت را باز می‌کنی و طریقه اجرا و لینک ویدیو را می‌بینی. Persian gym workout exercise guide.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1f3;--card:#fff;--ink:#17232d;--mut:#566773;--line:#cfd7dd;--c:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121b22;--card:#1b2731;--ink:#e8eef2;--mut:#9fb0bc;--line:#32424f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121b22;--card:#1b2731;--ink:#e8eef2;--mut:#9fb0bc;--line:#32424f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:40rem;margin:auto;padding:1.25rem}
+h1{font-weight:900;margin:0}p{margin:.3rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+button{font:inherit;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:2rem;padding:.2rem .9rem;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--c);font-weight:700}
+h2{border-bottom:6px solid var(--c);margin:1rem 0 .6rem}h3{margin:1rem 0 .3rem;color:var(--mut)}
+details{background:var(--card);border-inline-start:6px solid var(--c);margin:.4rem 0;padding:.5rem .8rem}
+summary{cursor:pointer;font-weight:700}summary small{font-weight:400;color:var(--mut);display:block}
+a{color:inherit}
+.fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}#me{margin-top:1rem}#me input,#me select,#me button{font:inherit}</style></head><body><main>
+<h1>راهنمای حرکات</h1>
+<p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۱</small></p><details id="me"><summary>مشخصات من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
+<p><label>روز در هفته <select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></p>
+<p><label>سابقه <select id="level"><option value="new">تازه‌کار (کمتر از ۶ ماه)</option><option value="mid">بیشتر از ۶ ماه</option></select></label></p>
+<p><label>هدف <select id="goal"><option value="gain">عضله‌سازی</option><option value="fat">کم کردن چربی و ساختن عضله</option></select></label></p>
+<button id="go" type="button">ساخت برنامه</button></details><div id="adv" class="wu"></div><nav></nav><div id="out"></div>
+</main>
+<script>
+// key: [نام, English, طریقه اجرا, مراقب باش]
+const E={
+ad:["دستگاه داخل ران","hip adductor machine","نشسته، بالشتک‌ها داخل زانو. پاها را به هم نزدیک کن، مکث کن و آرام باز کن.","دامنه را از کشش ملایم شروع کن."],
+ab:["دستگاه بیرون ران و باسن","hip abductor machine","نشسته، بالشتک‌ها بیرون زانو. پاها را از هم باز کن، مکث کن و آرام ببند.","وزنه را نکوبان."],
+pb:["پشت بازو سیم‌کش با میله","triceps pushdown","آرنج کنار پهلو، میله را تا صاف شدن دست پایین فشار بده.","تنه روی وزنه خم نشود."],
+oc:["پشت بازو طنابی بالای سر","overhead cable rope triceps extension","پشت به سیم‌کش، طناب را از پشت سر به جلو و بالا ببر تا دست صاف شود.","کمر قوس نگیرد."],
+kb:["کیک‌بک دمبل","dumbbell kickback","تنه خم و بازو موازی زمین، فقط ساعد را به عقب صاف کن.","وزنه سبک؛ تاب نده."],
+cp:["شنا دست‌جمع","close grip push up","دست‌ها زیر سینه و نزدیک هم، آرنج کنار بدن، پایین برو و بالا بیا.","اگر سخت است، زانو را زمین بگذار."],
+rv:["پشت بازو سیم‌کش دست برعکس","reverse grip triceps pushdown","کف دست رو به بالا، آرنج ثابت، دسته را پایین بکش.","مچ صاف."],
+cb:["جلو بازو سیم‌کش","cable curl","رو به سیم‌کش پایین، آرنج کنار بدن، دسته را بالا بیاور.","عقب تکیه نده."],
+al:["جلو بازو دمبل تناوبی","alternate dumbbell curl","دست‌ها یکی‌درمیان؛ هنگام بالا آمدن کف دست را رو به بالا بچرخان.","تنه ثابت."],
+rc:["جلو بازو هالتر دست برعکس","reverse barbell curl","کف دست رو به پایین، آرنج کنار بدن، بالا و پایین.","وزنه سبک."],
+ch:["چکشی سیم‌کش طنابی","cable rope hammer curl","طناب با کف دست رو به هم، بالا بیاور.","آرنج ثابت."],
+sc:["جلو بازو عنکبوتی","spider curl","سینه روی میز شیب‌دار، دست آویزان، دمبل‌ها را بالا بیاور.","بازو تکان نخورد."],
+sk:["پشت بازو خوابیده هالتر","lying triceps press","خوابیده، فقط از آرنج خم شو و میله را تا نزدیک پیشانی پایین ببر، بعد صاف کن.","سبک بزن؛ آرنج‌ها باز نشوند."],
+cc:["جلو بازو تمرکزی","concentration curl","نشسته، آرنج تکیه به داخل ران، دمبل را بالا بیاور و آرام پایین ببر.","تنه کمک نکند."],
+hl:["زانو جمع آویزان","hanging leg raise","از میله آویزان شو و زانوها را به سمت شکم بالا بیاور.","تاب نخور."],
+dg:["ددباگ","dead bug","به پشت، دست‌ها و زانوها بالا. دست و پای مخالف را آرام دور کن و برگرد.","کمر به زمین چسبیده."],
+rt:["چرخش روسی","russian twist","نشسته با تنه کمی عقب، از تنه به چپ و راست بچرخ.","کمر صاف؛ سریع نزن."],
+sp:["پلانک پهلو","side plank","روی ساعد به پهلو، بدن در یک خط. هر دو طرف را انجام بده.","لگن نیفتد."],
+ir:["زیربغل دمبل روی میز شیب‌دار","incline dumbbell row","سینه روی میز شیب‌دار، دمبل‌ها آویزان. آرنج‌ها را به عقب بکش و آرام برگرد.","سینه از میز جدا نشود."],
+ss:["پرس سرشانه اسمیت","smith machine shoulder press","روی نیمکت تکیه‌دار زیر میله بنشین، میله را تا حدود چانه پایین بیاور و بالا ببر.","ضامن ایمنی را تنظیم کن."],
+dl:["ددلیفت","barbell deadlift","پا به عرض لگن، هالتر روی وسط پا. کمر صاف و سینه بالا، زمین را با پا فشار بده و هالتر را چسبیده به پا بالا بیاور.","کمر گرد نشود؛ سبک شروع کن."],
+gm:["گود مورنینگ","barbell good morning","هالتر سبک روی بالای پشت، زانو کمی خم. باسن را عقب ببر تا جایی که کمر صاف می‌ماند و برگرد.","اول با میله خالی؛ کمر گرد نشود."],
+bd:["بنچ دیپ","bench dip","دست‌ها لبه نیمکت پشت بدن، باسن نزدیک نیمکت. آرنج را تا حدود ۹۰ درجه خم کن و بالا بیا.","پایین‌تر نرو؛ اگر جلوی شانه درد گرفت قطع کن."],
+sq:["اسکوات اسمیت","smith machine squat","میله روی بالای پشت، پاها کمی جلوتر از میله. قفل را باز کن، تا ران تقریباً موازی پایین برو و بلند شو.","ضامن ایمنی را تنظیم کن؛ زانو هم‌جهت پنجه."],
+lp:["پرس پا","leg press","پا به عرض شانه روی صفحه. تا حدود ۹۰ درجه خم کن و فشار بده.","زانو را قفل نکن و لگن بلند نشود."],
+le:["جلو پا دستگاه","leg extension","محور دستگاه کنار زانو. پا را تا صاف شدن بالا ببر و آرام برگردان.","پرتاب نکن."],
+lcl:["پشت پا خوابیده","lying leg curl","بالشتک بالای پاشنه. پاشنه را به سمت باسن بکش و آرام برگردان.","لگن از میز بلند نشود."],
+lcs:["پشت پا نشسته","seated leg curl","بالشتک ران را محکم کن و ساق را زیر صندلی بکش.","برگشت را کنترل کن."],
+cs:["ساق ایستاده","standing calf raise","روی پنجه لبه سکو بایست، پاشنه را پایین ببر و بعد تا بالاترین نقطه برو.","بالا و پایین مکث کن."],
+cse:["ساق نشسته","seated calf raise","بالشتک روی ران، پاشنه را کامل پایین و بالا ببر.","جهش نزن."],
+hk:["هاگ پا","hack squat","پشت و شانه چسبیده به تکیه‌گاه، آرام بنشین و بلند شو.","پاشنه از صفحه جدا نشود."],
+rdl:["ددلیفت رومانیایی","romanian deadlift","با زانوی کمی خم، باسن را عقب ببر و هالتر را نزدیک پا تا زیر زانو پایین بیاور. باسن را جلو بده و صاف شو.","کمر گرد نشود."],
+lg:["لانج دمبل","dumbbell lunge","یک قدم بلند جلو برو، زانوی عقب را نزدیک زمین ببر و برگرد.","تنه صاف و زانوی جلو پایدار."],
+ht:["هیپ تراست دستگاه","hip thrust machine","بالشتک روی لگن، بالای پشت به تکیه‌گاه. لگن را بالا ببر، باسن را منقبض کن و آرام برگرد.","کمر را زیاد قوس نده."],
+lat:["زیربغل سیم‌کش از جلو","lat pulldown","میله را عریض‌تر از شانه بگیر و با پایین بردن آرنج تا بالای سینه بکش.","تاب نخور و پشت گردن نکش."],
+row:["قایقی سیم‌کش","seated cable row","سینه بالا، دسته را به سمت ناف بکش و کتف‌ها را جمع کن.","تنه عقب و جلو نرود."],
+db:["زیربغل دمبل تک‌خم","one arm dumbbell row","یک دست و زانو روی نیمکت، دمبل را به سمت لگن بکش.","تنه نچرخد."],
+po:["پلاور سیم‌کش","cable pullover","با دست تقریباً صاف، میله را از بالای سر تا ران پایین بکش.","آرنج زاویه ثابت داشته باشد."],
+be:["فیله کمر","back extension","لبه بالشتک زیر لگن. از لگن خم شو و تا خط صاف بالا بیا.","بالاتر از خط بدن نرو."],
+pu:["بارفیکس کمکی","assisted pull up","زانو روی بالشتک، سینه را به سمت میله ببر و آرام پایین بیا.","شانه‌ها بالا جمع نشود."],
+mr:["قایقی دستگاه","machine row","سینه به بالشتک، آرنج را عقب بکش.","سینه جدا نشود."],
+cg:["زیربغل دست‌جمع","close grip lat pulldown","دسته نزدیک را تا بالای سینه بکش، آرنج کنار بدن.","با کمر نکش."],
+sh:["شراگ دمبل","dumbbell shrug","شانه‌ها را مستقیم بالا ببر، مکث کن و پایین بیاور.","شانه را نچرخان."],
+bp:["پرس سینه هالتر","barbell bench press","کتف جمع و پا روی زمین. هالتر را تا وسط سینه پایین بیاور و بالا ببر.","با کمک‌کننده یا میله ایمنی بزن."],
+idb:["پرس بالاسینه دمبل","incline dumbbell press","میز ۳۰ درجه، دمبل‌ها را تا کنار سینه پایین بیاور و بالا ببر.","آرنج حدود ۴۵ درجه از تنه."],
+mp:["پرس سینه دستگاه","machine chest press","دسته هم‌سطح وسط سینه، به جلو فشار بده و آرام برگرد.","کتف به تکیه‌گاه بماند."],
+pd:["قفسه سینه دستگاه","pec deck fly","با آرنج کمی خم، دسته‌ها را جلوی سینه به هم برسان.","بیش از حد عقب نرو."],
+cr:["کراس‌اور","cable crossover","از قرقره بالا، دست‌ها را رو به پایین و جلو به هم برسان.","آرنج ثابت."],
+ib:["پرس بالاسینه هالتر","incline barbell press","میز ۳۰ درجه، هالتر تا بالای سینه و دوباره بالا.","کمک‌کننده داشته باش."],
+fp:["پرس سینه دمبل","dumbbell bench press","روی میز صاف، دمبل‌ها را کنار سینه پایین ببر و بالا فشار بده.","مچ صاف."],
+fl:["قفسه بالاسینه دمبل","incline dumbbell fly","با آرنج کمی خم، دست‌ها را باز کن تا کشش ملایم و دوباره جمع کن.","وزنه سبک."],
+cl:["کراس‌اور از پایین","low to high cable fly","از قرقره پایین، دست‌ها را رو به بالا تا جلوی سینه بیاور.","شانه بالا نیاید."],
+ps:["شنا","push up","دست کمی عریض‌تر از شانه، بدن یک خط، سینه نزدیک زمین و بالا.","لگن نیفتد."],
+ohp:["پرس سرشانه دمبل","seated dumbbell shoulder press","از کنار گوش دمبل‌ها را بالای سر ببر.","کمر قوس نگیرد."],
+sm:["پرس سرشانه دستگاه","machine shoulder press","دسته هم‌سطح شانه، بالا فشار بده و آرام برگرد.","پشت چسبیده."],
+ar:["پرس آرنولدی","arnold press","کف دست رو به خودت شروع کن و حین پرس رو به جلو بچرخان.","وزنه سبک و کنترل‌شده."],
+lr:["نشر از جانب","dumbbell lateral raise","آرنج کمی خم، دست‌ها را تا سطح شانه بالا ببر.","تاب نده."],
+clr:["نشر از جانب سیم‌کش","cable lateral raise","قرقره پایین، با دست مخالف تا سطح شانه بالا بیاور.","تنه ثابت."],
+fr:["نشر از جلو","front raise","دمبل را جلوی بدن تا سطح شانه بالا ببر.","کمر کمک نکند."],
+rr:["نشر خم دمبل","bent over reverse fly","از لگن خم شو و دست‌ها را به طرفین باز کن.","وزنه سبک، کمر صاف."],
+rm:["نشر خم دستگاه","reverse pec deck","رو به دستگاه، دست‌ها را از جلو به عقب باز کن.","کتف را زیاد جمع نکن."],
+face:["فیس‌پول","face pull","طناب هم‌سطح صورت، به سمت پیشانی بکش و آرنج‌ها بالا.","وزنه سنگین نکن."],
+cgb:["پرس سینه دست‌جمع","close grip bench press","دست به عرض شانه، آرنج نزدیک تنه، هالتر تا پایین سینه.","دست خیلی نزدیک نباشد."],
+tr:["پشت بازو طنابی","rope triceps pushdown","آرنج کنار پهلو، طناب را پایین ببر و در انتها باز کن.","آرنج جلو عقب نرود."],
+oh:["پشت بازو بالای سر","overhead dumbbell triceps extension","دمبل را دو دستی بالای سر بگیر، پشت سر پایین ببر و صاف کن.","آرنج زیاد باز نشود."],
+bc:["جلو بازو هالتر","barbell curl","آرنج کنار بدن، هالتر را بالا بیاور و آرام پایین ببر.","بدن را تاب نده."],
+ic:["جلو بازو میز شیب‌دار","incline dumbbell curl","روی میز شیب‌دار، دست آویزان، دمبل را بالا بیاور.","آرنج عقب بماند."],
+pr:["جلو بازو لاری","preacher curl","بازو روی بالشتک، کامل و کنترل‌شده خم و باز کن.","پایین حرکت ول نکن."],
+hm:["جلو بازو چکشی","hammer curl","کف دست‌ها رو به هم، دمبل را بالا بیاور.","آرنج ثابت."],
+wc:["ساعد هالتر","barbell wrist curl","ساعد روی نیمکت، فقط مچ را خم و باز کن.","وزنه سبک."],
+cn:["کرانچ","crunch","زانو خم، شانه‌ها را با شکم از زمین بلند کن.","گردن را با دست نکش."],
+pl:["پلانک","plank","روی ساعد و پنجه، بدن یک خط و شکم و باسن سفت.","نفس را حبس نکن."]};
+let P=null;try{P=JSON.parse(localStorage.getItem("g_prof"))}catch(_){}
+const F1=["پا","sq3 lp lcs"],C1=["سینه و سرشانه","bp3 ohp lr"],B1=["پشت","lat3 row"],K=k=>["شکم و کور",k];
+const full=[[["تمام بدن","sq3 bp3 lat3 lcs ohp row bc tr lp lr"],K("pl3")],[["تمام بدن","rdl3 idb3 row3 lp lr lat bd hm le mp"],K("cn3")],[["تمام بدن","lp3 mp3 cg3 ht fr db oh al lcs pd"],K("dg3")]];
+const upA=[["بالاتنه","bp3 lat3 ohp row idb lr bc tr pd face"],K("pl3")],upB=[["بالاتنه","ib3 cg3 ss3 db cr rr hm oh fl al"],K("cn3")],
+loA=[["پایین‌تنه","sq3 rdl3 lp le lcs cs ad ab lg ht"],K("hl3")],loB=[["پایین‌تنه","lp3 ht3 lg lcs le cse ab ad gm cs"],K("dg3")],
+lbA=[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"],K("pl3")],lbB=[["پا","dl3 lg ht ad ab cse"],["پشت","pu3 ir cg sh"],K("dg3")],
+chA=[["سینه","bp3 idb mp pd cr"],["سرشانه","ohp3 lr fr rr face"],K("cn3")],chB=[["سینه","ib3 fp fl cl ps"],["سرشانه","ss3 ar clr rm face"],K("rt3")],
+arA=[["پشت بازو","cgb3 bd oh tr sk"],["جلو بازو","bc3 ic pr hm cc"],K("hl3")],arB=[["پشت بازو","pb3 oc kb cp rv"],["جلو بازو","cb3 al rc ch sc"],K("sp3")];
+const T=(t,g,w)=>[t,g,w];
+const PL={2:[T("تمام بدن الف",full[0],0),T("تمام بدن ب",full[1],0)],3:[T("تمام بدن الف",full[0],0),T("تمام بدن ب",full[1],0),T("تمام بدن پ",full[2],0)],
+4:[T("بالاتنه الف",upA,1),T("پایین‌تنه الف",loA,0),T("بالاتنه ب",upB,1),T("پایین‌تنه ب",loB,0)],
+5:[T("بالاتنه",upA,1),T("پایین‌تنه",loA,0),T("سینه و سرشانه",chB,1),T("پا و پشت",lbB,0),T("دست",arA,2)],
+6:[T("پا و پشت الف",lbA,0),T("سینه و سرشانه الف",chA,1),T("دست الف",arA,2),T("پا و پشت ب",lbB,0),T("سینه و سرشانه ب",chB,1),T("دست ب",arB,2)]};
+function trim(g,n){const core=g[g.length-1],main=g.slice(0,-1),per=Math.ceil(n/main.length);return [...main.map(([a,l])=>[a,l.split(" ").slice(0,per).join(" ")]),core]}
+const colors=["#c0392b","#2471a3","#b7860b","#1e8449","#7d3c98","#a04000"],num=["۱","۲","۳","۴","۵","۶"];
+const D=PL[P?P.days:3].map(([t,g,w],i)=>["روز "+num[i],colors[i],t,trim(g,!P||P.level=="new"?6:10),w]);
+const R={pb:"۸ تا ۱۲",cb:"۸ تا ۱۲",cp:"نزدیک حد توان",sk:"۸ تا ۱۲",cc:"۱۰ تا ۱۵",hl:"۸ تا ۱۵",dg:"۸ تا ۱۰ هر طرف",rt:"۱۵ تا ۲۰",sp:"۲۰ تا ۴۰ ثانیه",ir:"۸ تا ۱۲",ss:"۸ تا ۱۲",dl:"۵ تا ۸",gm:"۸ تا ۱۲",bd:"۸ تا ۱۵",sq:"۶ تا ۱۰",lat:"۸ تا ۱۲",bp:"۶ تا ۱۰",ohp:"۸ تا ۱۲",cgb:"۸ تا ۱۰",bc:"۸ تا ۱۲",rdl:"۸ تا ۱۰",pu:"۶ تا ۱۰",ib:"۸ تا ۱۰",sm:"۸ تا ۱۲",lp:"۱۰ تا ۱۲",row:"۸ تا ۱۲",db:"۸ تا ۱۲",idb:"۸ تا ۱۲",mp:"۱۰ تا ۱۲",hk:"۸ تا ۱۲",mr:"۸ تا ۱۲",fp:"۸ تا ۱۲",lg:"۱۰ برای هر پا",pl:"۳۰ تا ۴۵ ثانیه",cn:"۱۵ تا ۲۰",wc:"۱۲ تا ۲۰",cse:"۱۵ تا ۲۰",ps:"نزدیک حد توان",lcl:"۱۰ تا ۱۵",lcs:"۱۰ تا ۱۵",pd:"۱۰ تا ۱۵",fl:"۱۰ تا ۱۵",tr:"۱۰ تا ۱۵",hm:"۱۰ تا ۱۵",ic:"۱۰ تا ۱۲",pr:"۱۰ تا ۱۲",oh:"۱۰ تا ۱۲",cg:"۱۰ تا ۱۲",ht:"۱۰ تا ۱۲",ar:"۱۰ تا ۱۲"};
+const nav=document.querySelector("nav"),out=document.getElementById("out");
+function show(i){const [,c,t,g]=D[i];document.documentElement.style.setProperty("--c",c);
+[...nav.children].forEach((b,j)=>b.setAttribute("aria-pressed",i==j));
+out.innerHTML=`<h2>${t}</h2>`+g.map(([n,l])=>`<h3>${n}</h3>`+l.split(" ").map(x=>{const k=x.replace("3",""),e=E[k],s=x.endsWith("3")?"۳":"۲";
+return `<details data-k="${k}"><summary>${e[0]}<small>${s} ست، ${R[k]||"۱۲ تا ۱۵"}${k=="pl"||k=="sp"||k=="dg"?"":k=="ps"||k=="cp"||k=="lg"?"":" تکرار"}</small></summary><p>${e[2]}</p><p><b>مراقب باش:</b> ${e[3]}</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[1]+" proper form")}">دیدن ویدیوی اجرا</a></details>`}).join("")).join("")}
+D.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d[0];b.onclick=()=>show(i);nav.append(b)});
+let last=0;try{last=+localStorage.getItem("g_day")||0}catch(_){}
+nav.addEventListener("click",e=>{try{localStorage.setItem("g_day",[...nav.children].indexOf(e.target))}catch(_){}});
+show(D[last]?last:0);
+
+const RAW="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/";
+const NAMES=Object.fromEntries("sq=Smith Machine Squat|le=Leg Extensions|lcl=Lying Leg Curls|lcs=Seated Leg Curl|cs=Standing Calf Raises|cse=Seated Calf Raise|hk=Hack Squat|rdl=Romanian Deadlift|lg=Dumbbell Lunges|lat=Wide-Grip Lat Pulldown|row=Seated Cable Rows|db=One-Arm Dumbbell Row|po=Straight-Arm Pulldown|be=Hyperextensions (Back Extensions)|mr=Leverage Iso Row|cg=Close-Grip Front Lat Pulldown|sh=Dumbbell Shrug|bp=Barbell Bench Press - Medium Grip|idb=Incline Dumbbell Press|mp=Machine Bench Press|pd=Butterfly|cr=Cable Crossover|ib=Barbell Incline Bench Press - Medium Grip|fp=Dumbbell Bench Press|fl=Incline Dumbbell Flyes|cl=Low Cable Crossover|ps=Pushups|ohp=Dumbbell Shoulder Press|sm=Machine Shoulder (Military) Press|ar=Arnold Dumbbell Press|lr=Side Lateral Raise|clr=Standing Low-Pulley Deltoid Raise|fr=Front Dumbbell Raise|rr=Seated Bent-Over Rear Delt Raise|rm=Reverse Machine Flyes|face=Face Pull|cgb=Close-Grip Barbell Bench Press|tr=Triceps Pushdown - Rope Attachment|oh=Standing Dumbbell Triceps Extension|bc=Barbell Curl|ic=Incline Dumbbell Curl|pr=Preacher Curl|hm=Hammer Curls|wc=Palms-Up Barbell Wrist Curl Over A Bench|cn=Crunches|pl=Plank|lp=Leg Press|ad=Thigh Adductor|ab=Thigh Abductor|pb=Triceps Pushdown|oc=Cable Rope Overhead Triceps Extension|kb=Tricep Dumbbell Kickback|cp=Push-Ups - Close Triceps Position|rv=Reverse Grip Triceps Pushdown|cb=Standing Biceps Cable Curl|al=Dumbbell Alternate Bicep Curl|rc=Reverse Barbell Curl|ch=Cable Hammer Curls - Rope Attachment|sc=Spider Curl|sk=Lying Triceps Press|cc=Concentration Curls|hl=Hanging Leg Raise|dg=Dead Bug|rt=Russian Twist|sp=Side Bridge|ir=Dumbbell Incline Row|ss=Smith Machine Overhead Shoulder Press|dl=Barbell Deadlift|gm=Good Morning|bd=Bench Dips".split("|").map(x=>x.split("=")));
+const st=document.getElementById("st"),save=document.getElementById("save");
+let IMG={};try{IMG=JSON.parse(localStorage.getItem("g_img"))||{}}catch(_){}
+
+function pics(){out.querySelectorAll("details").forEach(d=>{const u=IMG[d.dataset.k];if(!u||d.querySelector(".fr"))return;
+d.querySelector("summary").insertAdjacentHTML("afterend",'<div class="fr">'+u.slice(0,2).map((s,i)=>`<figure><img src="${s}" crossorigin loading="lazy" alt=""><figcaption>مرحله ${i+1}</figcaption></figure>`).join("")+"</div>")})}
+new MutationObserver(pics).observe(out,{childList:true});pics();
+save.onclick=async()=>{save.disabled=true;st.textContent="در حال دریافت فهرست…";
+try{await navigator.serviceWorker.ready;const c=await caches.open("gym-img");
+const db=await (await fetch(RAW+"dist/exercises.json")).json();const by=Object.fromEntries(db.map(e=>[e.name.toLowerCase(),e]));
+let n=0,bad=[];const keys=Object.keys(NAMES);
+for(const k of keys){try{const u=by[NAMES[k].toLowerCase()].images.map(p=>RAW+"exercises/"+p.split("/").map(encodeURIComponent).join("/"));
+await c.addAll(u);IMG[k]=u}catch(_){bad.push(E[k][0])}st.textContent=`${++n} از ${keys.length}`}
+localStorage.setItem("g_img",JSON.stringify(IMG));{const i=[...nav.children].findIndex(b=>b.getAttribute("aria-pressed")=="true");show(i)}
+st.textContent="ذخیره شد و آفلاین کار می‌کند."+(bad.length?" بدون تصویر: "+bad.join("، "):"")}
+catch(_){st.textContent="دانلود نشد. اینترنت را بررسی کن و دوباره بزن."}save.disabled=false};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+
+const fa=n=>n.toLocaleString("fa-IR"),today=new Date().toDateString();
+let done={};try{const x=JSON.parse(localStorage.getItem("g_done"));if(x&&x.d==today)done=x.v}catch(_){}
+const keep=()=>{try{localStorage.setItem("g_done",JSON.stringify({d:today,v:done}))}catch(_){}};
+let au=null,end=0,tick=0,lock=null;
+document.body.insertAdjacentHTML("beforeend",'<div id="bar"><b id="clk" role="status">استراحت</b> <select id="dur" aria-label="مدت استراحت"><option value="60">۶۰ ثانیه</option><option value="90" selected>۹۰ ثانیه</option><option value="120">۲ دقیقه</option><option value="180">۳ دقیقه</option></select> <button id="stop">توقف</button> <button id="clr">پاک کردن تیک‌ها</button></div>');
+const $=i=>document.getElementById(i);
+try{$("dur").value=localStorage.getItem("g_dur")||"90"}catch(_){}
+$("dur").onchange=()=>{try{localStorage.setItem("g_dur",$("dur").value)}catch(_){}};
+function beep(){if(!au)return;for(let i=0;i<3;i++){const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+i*.4;o.frequency.value=880;g.gain.value=.5;o.connect(g).connect(au.destination);o.start(t);o.stop(t+.25)}if(navigator.vibrate)navigator.vibrate([250,150,250,150,250])}
+function halt(msg){clearInterval(tick);end=0;$("clk").textContent=msg;if(lock){lock.release().catch(()=>{});lock=null}}
+async function rest(){au=au||new (window.AudioContext||window.webkitAudioContext)();au.resume();halt("");end=Date.now()+$("dur").value*1000;
+const run=()=>{if(!end)return;const s=Math.ceil((end-Date.now())/1000);if(s<=0){halt("ست بعدی!");beep()}else $("clk").textContent=fa(Math.floor(s/60))+":"+fa(s%60).padStart(2,"۰")};
+tick=setInterval(run,250);run();try{lock=await navigator.wakeLock.request("screen")}catch(_){}}
+$("stop").onclick=()=>halt("استراحت");
+const day=()=>[...nav.children].findIndex(b=>b.getAttribute("aria-pressed")=="true");
+function sets(){out.querySelectorAll("details").forEach(d=>{if(d.querySelector(".sets"))return;
+const id=day()+":"+d.dataset.k,n=d.querySelector("small").textContent.trim()[0]=="۳"?3:2;
+d.querySelector("summary").insertAdjacentHTML("beforeend",'<span class="sets"><span></span> <button type="button">ست تمام شد، استراحت</button></span>');
+const box=d.querySelector(".sets span"),btn=d.querySelector(".sets button"),paint=()=>{const c=done[id]||0;box.textContent="✅".repeat(c)+"⬜".repeat(n-c);btn.disabled=c>=n};paint();
+box.onclick=e=>{e.preventDefault();if(done[id]){done[id]--;keep();paint()}};
+btn.onclick=e=>{e.preventDefault();done[id]=(done[id]||0)+1;keep();paint();rest()}})}
+new MutationObserver(sets).observe(out,{childList:true});sets();
+$("clr").onclick=()=>{done={};keep();show(day())};
+
+let fin={};try{fin=JSON.parse(localStorage.getItem("g_fin"))||{}}catch(_){}
+function marks(){[...nav.children].forEach((b,i)=>b.textContent=D[i][0]+(fin[i]?" ✅":""))}
+function endBtn(){if(out.querySelector("#fin"))return;const i=day();
+out.insertAdjacentHTML("beforeend",'<p><button type="button" id="fin"></button></p>');const b=out.querySelector("#fin");
+b.textContent=fin[i]?"✅ انجام شده (برای برداشتن تیک بزن)":"تمرین این روز تمام شد";
+b.onclick=()=>{if(fin[i])delete fin[i];else{fin[i]=new Date().toLocaleDateString("fa-IR");if(D.every((_,j)=>fin[j])){fin={};$("clk").textContent="چرخه کامل شد!"}}
+try{localStorage.setItem("g_fin",JSON.stringify(fin))}catch(_){}b.remove();marks();endBtn()}}
+new MutationObserver(endBtn).observe(out,{childList:true});marks();
+{const n=D.findIndex((_,i)=>!fin[i]);if(Object.keys(fin).length&&n>=0)show(n);else endBtn()}
+
+// key: [نام, English, توضیح, نام عکس در منبع]
+const W={
+bike:["دوچرخه ثابت","easy bike warm up","۵ دقیقه آرام، طوری که بتوانی حرف بزنی. تردمیل هم خوب است.","Bicycling, Stationary"],
+walk:["راه رفتن آرام","treadmill walk","روی تردمیل آرام راه برو تا نفس عادی شود.","Walking, Treadmill"],
+ell:["الپتیکال","elliptical warm up","۵ دقیقه آرام با دست و پا.","Elliptical Trainer"],
+rowm:["دستگاه روئینگ","rowing machine technique","۵ دقیقه آرام؛ اول پا، بعد تنه، بعد دست.","Rowing, Stationary"],
+hip:["چرخش لگن","standing hip circles","دست به کمر، لگن را دایره‌وار بچرخان؛ هر جهت ۱۰ بار.","Standing Hip Circles"],
+swing:["تاب دادن پا","leg swings","به دیوار تکیه کن و پا را آرام جلو و عقب تاب بده؛ هر پا ۱۰ بار.","Front Leg Raises"],
+bsq:["اسکوات بدون وزنه","bodyweight squat","۱۵ بار آرام بنشین و بلند شو.","Bodyweight Squat"],
+brg:["پل باسن","glute bridge","به پشت، زانو خم، لگن را بالا ببر؛ ۱۰ بار.","Butt Lift (Bridge)"],
+cat:["گربه و شتر","cat cow stretch","چهار دست و پا، کمر را آرام گرد و بعد گود کن؛ ۱۰ بار.","Cat Stretch"],
+arm:["چرخش دست و شانه","arm circles","دست‌ها باز، دایره بزن؛ هر جهت ۱۰ بار.","Arm Circles"],
+wpu:["شنا روی دیوار یا نیمکت","incline push up","دست روی دیوار یا لبه نیمکت، ۱۰ شنای آرام.","Incline Push-Up"],
+er:["چرخش خارجی شانه با کش","band external rotation","آرنج چسبیده به پهلو و خم ۹۰ درجه، ساعد را به بیرون ببر؛ ۱۲ بار.","External Rotation with Band"],
+light:["ست سبک","warm up sets","قبل از دو حرکت سنگین اول، ۱ تا ۲ ست با وزنه خیلی سبک بزن.",""],
+quad:["کشش جلو ران","standing quad stretch","ایستاده مچ پا را بگیر و پاشنه را به باسن نزدیک کن؛ هر پا ۳۰ ثانیه.","Standing Elevated Quad Stretch"],
+ham:["کشش پشت ران","standing hamstring stretch","از لگن خم شو و دست را به سمت پنجه ببر؛ ۳۰ ثانیه.","Standing Toe Touches"],
+calf:["کشش ساق","wall calf stretch","دست روی دیوار، یک پا عقب و پاشنه روی زمین؛ هر پا ۳۰ ثانیه.","Calf Stretch Hands Against Wall"],
+lats:["کشش زیربغل","lat stretch","میله‌ای را بگیر و لگن را عقب ببر؛ ۳۰ ثانیه.","Dynamic Back Stretch"],
+chest:["کشش سینه","doorway chest stretch","ساعد روی چارچوب در، تنه را آرام جلو ببر؛ ۳۰ ثانیه.","Chest And Front Of Shoulder Stretch"],
+shld:["کشش سرشانه","cross body shoulder stretch","دست صاف را با دست دیگر به سمت سینه بکش؛ هر طرف ۳۰ ثانیه.","Shoulder Stretch"],
+tri:["کشش پشت بازو","overhead triceps stretch","آرنج بالای سر، آرام با دست دیگر به عقب ببر؛ هر طرف ۳۰ ثانیه.","Triceps Stretch"],
+bis:["کشش جلو بازو","standing biceps stretch","دست‌ها پشت کمر قلاب و صاف، آرام بالا ببر؛ ۳۰ ثانیه.","Standing Biceps Stretch"],
+fore:["کشش ساعد","forearm wrist stretch","دست صاف جلو، انگشت‌ها را آرام به عقب و پایین بکش؛ ۳۰ ثانیه.","Kneeling Forearm Stretch"]};
+const WU=["bike hip swing bsq brg cat light","ell arm wpu er light","rowm arm wpu light"],CD=["walk quad ham calf lats","walk chest shld tri","walk bis tri fore"];
+if(typeof NAMES!="undefined")for(const k in W){E["w_"+k]=[W[k][0]];if(W[k][3])NAMES["w_"+k]=W[k][3]}
+function warm(){if(out.querySelector(".wu"))return;const t=D[day()][4];
+const item=k=>{const w=W[k],u=typeof IMG!="undefined"&&IMG["w_"+k];return `<div class="wi"><b>${w[0]}</b><p>${w[2]}</p>`+(u?'<div class="fr">'+u.slice(0,2).map(s=>`<figure><img src="${s}" crossorigin loading="lazy" alt="${w[0]}"></figure>`).join("")+"</div>":"")+`<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(w[1])}">دیدن ویدیو</a></div>`};
+const box=(h,l)=>`<div class="wu"><b>${h}</b>${l.split(" ").map(item).join("")}</div>`;
+out.querySelector("h2").insertAdjacentHTML("afterend",box("گرم کردن (۸ تا ۱۰ دقیقه)",WU[t]));
+const c=box("سرد کردن (۵ دقیقه)",CD[t]),f=out.querySelector("#fin");
+f?f.parentElement.insertAdjacentHTML("beforebegin",c):out.insertAdjacentHTML("beforeend",c)}
+new MutationObserver(warm).observe(out,{childList:true});warm();
+if(navigator.onLine&&Object.keys(NAMES).some(k=>!IMG[k]))save.onclick();
+const F=["h","w","age","days","level","goal"],el=x=>document.getElementById(x);
+if(P)F.forEach(k=>el(k).value=P[k]);else el("me").open=true;
+el("go").onclick=()=>{const p={};F.forEach(k=>p[k]=el(k).value);
+if(!(p.h>=120&&p.h<=230&&p.w>=30&&p.w<=250&&p.age>=13&&p.age<=90)){el("adv").textContent="قد، وزن و سن را درست وارد کن.";return}
+try{localStorage.setItem("g_prof",JSON.stringify(p));["g_fin","g_done","g_day"].forEach(k=>localStorage.removeItem(k));location.reload()}catch(_){el("adv").textContent="ذخیره نشد."}};
+if(P){const bmi=P.w/(P.h/100)**2,n=x=>Math.round(x).toLocaleString("fa-IR"),young=P.age<18;
+let t=`شاخص توده بدنی: ${bmi.toLocaleString("fa-IR",{maximumFractionDigits:1})}. `;
+if(young)t+="زیر ۱۸ سال: فقط با نظارت مربی و با وزنه سبک تمرین کن و رژیم نگیر.";
+else{t+=`پروتئین روزانه حدود ${n(P.w*1.6)} تا ${n(P.w*2)} گرم. `;
+if(bmi<18.5)t+="کم‌وزن هستی: کمی بیشتر از قبل غذا بخور و کالری را کم نکن.";
+else if(P.goal=="fat")t+="کالری را کمی کم کن (حدود ۲۰۰ تا ۴۰۰) و ۲ تا ۳ بار در هفته ۲۰ تا ۳۰ دقیقه پیاده‌روی تند یا دوچرخه داشته باش.";
+else t+="حدود ۲۰۰ تا ۳۰۰ کالری بیشتر بخور."}
+if(bmi>=30||P.age>=45)t+=" قبل از شروع با پزشک مشورت کن.";
+el("adv").textContent=t+" اگر بیماری یا آسیب داری، اول از پزشک بپرس."}else el("adv").textContent="اول مشخصاتت را وارد کن."
+</script></body></html>
