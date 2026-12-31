@@ -22,7 +22,7 @@ a{color:inherit}
 .fr{display:flex;gap:.5rem}.fr figure{flex:1;margin:0;text-align:center}.fr img{width:100%}.sets{display:block;font-weight:400}#bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:4px solid var(--c);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom,0px));display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap}#bar select{font:inherit}#clk{font-size:1.5rem;min-width:5rem}main{padding-bottom:8rem!important}.wu{background:var(--card);border:2px dashed var(--c);padding:.5rem .8rem;margin:.8rem 0}.wu ul{margin:.3rem 0;padding-inline-start:1.2rem}.wi{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem}#me{margin-top:1rem}#me input,#me select,#me button{font:inherit}</style></head><body><main>
 <h1>راهنمای حرکات</h1>
 <p>روز را انتخاب کن و روی هر حرکت بزن. قبل از حرکت اول گرم کن و اگر درد تیز داشتی، ادامه نده.</p>
-<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۴</small></p><details id="me"><summary>مشخصات من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
+<p><button id="save">ذخیره تصاویر برای آفلاین</button> <span id="st" role="status"></span> <small>نسخه ۵</small></p><details id="me"><summary>مشخصات من</summary><p><label>قد (سانتی‌متر) <input id="h" type="number" min="120" max="230"></label></p><p><label>وزن (کیلو) <input id="w" type="number" min="30" max="250"></label></p><p><label>سن <input id="age" type="number" min="13" max="90"></label></p>
 <p><label>روز در هفته <select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option value="r">متناوب (۶ برنامه چرخشی)</option></select></label></p>
 <p><label>سابقه <select id="level"><option value="new">تازه‌کار (کمتر از ۶ ماه)</option><option value="med">میانی (برگشت به تمرین): ۹ حرکت</option><option value="mid">بیشتر از ۶ ماه</option></select></label></p>
 <p><label>هدف <select id="goal"><option value="gain">عضله‌سازی</option><option value="fat">کم کردن چربی و ساختن عضله</option></select></label></p>
@@ -70,7 +70,6 @@ row:["قایقی سیم‌کش","seated cable row","سینه بالا، دسته
 db:["زیربغل دمبل تک‌خم","one arm dumbbell row","یک دست و زانو روی نیمکت، دمبل را به سمت لگن بکش.","تنه نچرخد."],
 po:["پلاور سیم‌کش","cable pullover","با دست تقریباً صاف، میله را از بالای سر تا ران پایین بکش.","آرنج زاویه ثابت داشته باشد."],
 be:["فیله کمر","back extension","لبه بالشتک زیر لگن. از لگن خم شو و تا خط صاف بالا بیا.","بالاتر از خط بدن نرو."],
-pu:["بارفیکس کمکی","assisted pull up","زانو روی بالشتک، سینه را به سمت میله ببر و آرام پایین بیا.","شانه‌ها بالا جمع نشود."],
 mr:["قایقی دستگاه","machine row","سینه به بالشتک، آرنج را عقب بکش.","سینه جدا نشود."],
 cg:["زیربغل دست‌جمع","close grip lat pulldown","دسته نزدیک را تا بالای سینه بکش، آرنج کنار بدن.","با کمر نکش."],
 sh:["شراگ دمبل","dumbbell shrug","شانه‌ها را مستقیم بالا ببر، مکث کن و پایین بیاور.","شانه را نچرخان."],
@@ -108,7 +107,7 @@ const F1=["پا","sq3 lp lcs"],C1=["سینه و سرشانه","bp3 ohp lr"],B1=[
 const full=[[["تمام بدن","sq3 bp3 lat3 lcs ohp row bc tr lp lr"],K("pl3")],[["تمام بدن","rdl3 idb3 row3 lp lr lat bd hm le mp"],K("cn3")],[["تمام بدن","lp3 mp3 cg3 ht fr db oh al lcs pd"],K("dg3")]];
 const upA=[["بالاتنه","bp3 lat3 ohp row idb lr bc tr pd face"],K("pl3")],upB=[["بالاتنه","ib3 cg3 ss3 db cr rr hm oh fl al"],K("cn3")],
 loA=[["پایین‌تنه","sq3 rdl3 lp le lcs cs ad ab lg ht"],K("hl3")],loB=[["پایین‌تنه","lp3 ht3 lg lcs le cse ab ad gm cs"],K("dg3")],
-lbA=[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"],K("pl3")],lbB=[["پا","dl3 lg ht ad ab cse"],["پشت","pu3 ir cg sh"],K("dg3")],
+lbA=[["پا","sq3 lp le lcs cs"],["پشت","lat3 row db po gm"],K("pl3")],lbB=[["پا","dl3 lg ht ad ab cse"],["پشت","lat3 ir cg sh"],K("dg3")],
 chA=[["سینه","bp3 idb mp pd cr"],["سرشانه","ohp3 lr fr rr face"],K("cn3")],chB=[["سینه","ib3 fp fl cl ps"],["سرشانه","ss3 ar clr rm face"],K("rt3")],
 arA=[["پشت بازو","cgb3 bd oh tr sk"],["جلو بازو","bc3 ic pr hm cc"],K("hl3")],arB=[["پشت بازو","pb3 oc kb cp rv"],["جلو بازو","cb3 al rc ch sc"],K("sp3")];
 const T=(t,g,w)=>[t,g,w];
